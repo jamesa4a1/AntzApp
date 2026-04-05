@@ -2,7 +2,7 @@ import { PropsWithChildren, createContext, useContext, useEffect, useMemo, useSt
 
 import { Session, User } from '@supabase/supabase-js';
 
-import { supabase } from '@/lib/supabase';
+import { hasValidSupabaseConfig, supabase } from '@/lib/supabase';
 import type { Profile } from '@/types/domain';
 
 type SignUpInput = {
@@ -27,6 +27,36 @@ type AuthContextValue = {
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 const configuredFamilyCode = process.env.EXPO_PUBLIC_FAMILY_CODE?.trim().toUpperCase() || null;
+
+function buildMockSession(email: string, fullName?: string): Session {
+  const now = new Date().toISOString();
+  const safeEmail = email.toLowerCase();
+
+  const mockUser = {
+    id: `demo-${safeEmail}`,
+    app_metadata: { provider: 'email', providers: ['email'] },
+    user_metadata: { full_name: fullName ?? null },
+    aud: 'authenticated',
+    created_at: now,
+    updated_at: now,
+    role: 'authenticated',
+    email: safeEmail,
+    phone: '',
+    confirmed_at: now,
+    email_confirmed_at: now,
+    last_sign_in_at: now,
+    identities: [],
+    is_anonymous: false,
+  } as User;
+
+  return {
+    access_token: 'demo-access-token',
+    refresh_token: 'demo-refresh-token',
+    expires_in: 3600,
+    token_type: 'bearer',
+    user: mockUser,
+  } as Session;
+}
 
 export function AuthProvider({ children }: PropsWithChildren) {
   const [loading, setLoading] = useState(true);
@@ -58,6 +88,15 @@ export function AuthProvider({ children }: PropsWithChildren) {
     let active = true;
 
     const boot = async () => {
+      if (!hasValidSupabaseConfig) {
+        if (active) {
+          setSession(null);
+          setProfile(null);
+          setLoading(false);
+        }
+        return;
+      }
+
       const {
         data: { session: currentSession },
       } = await supabase.auth.getSession();
@@ -80,6 +119,12 @@ export function AuthProvider({ children }: PropsWithChildren) {
     };
 
     boot();
+
+    if (!hasValidSupabaseConfig) {
+      return () => {
+        active = false;
+      };
+    }
 
     const {
       data: { subscription },
@@ -106,6 +151,21 @@ export function AuthProvider({ children }: PropsWithChildren) {
   }, []);
 
   const signIn = async (email: string, password: string) => {
+    if (!hasValidSupabaseConfig) {
+      const demoFamilyCode = configuredFamilyCode ?? 'KINKEEP-HOME';
+      const session = buildMockSession(email);
+
+      setSession(session);
+      setProfile({
+        id: session.user.id,
+        full_name: null,
+        family_code: demoFamilyCode,
+        role: 'member',
+      });
+      setLoading(false);
+      return;
+    }
+
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
   };
@@ -115,6 +175,20 @@ export function AuthProvider({ children }: PropsWithChildren) {
 
     if (configuredFamilyCode && normalizedFamily !== configuredFamilyCode) {
       throw new Error('Family code mismatch.');
+    }
+
+    if (!hasValidSupabaseConfig) {
+      const session = buildMockSession(email, fullName);
+
+      setSession(session);
+      setProfile({
+        id: session.user.id,
+        full_name: fullName,
+        family_code: normalizedFamily,
+        role: 'member',
+      });
+      setLoading(false);
+      return;
     }
 
     const { data, error } = await supabase.auth.signUp({ email, password });

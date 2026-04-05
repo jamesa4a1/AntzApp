@@ -2,13 +2,17 @@ import Constants from 'expo-constants';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 
-import { supabase } from '@/lib/supabase';
+import { hasValidSupabaseConfig, supabase } from '@/lib/supabase';
 
 export async function registerPushDevice(input: {
   userId: string;
   familyCode: string;
   deviceLabel?: string;
 }) {
+  if (!hasValidSupabaseConfig) {
+    return null;
+  }
+
   if (!Device.isDevice) {
     return null;
   }
@@ -56,6 +60,10 @@ export async function notifyFamily(input: {
   body: string;
   eventType: 'checkin' | 'panic' | 'watch_timeout';
 }) {
+  if (!hasValidSupabaseConfig) {
+    return { sent_count: 0, success_count: 0, failure_count: 0, invalid_token_count: 0, skipped: true };
+  }
+
   const { error, data } = await supabase.functions.invoke('send-family-alert', {
     body: {
       familyCode: input.familyCode,

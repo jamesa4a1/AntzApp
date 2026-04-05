@@ -29,8 +29,8 @@ export default function TabLayout() {
 
   if (loading) {
     return (
-      <View className="flex-1 items-center justify-center bg-[#051323]">
-        <ActivityIndicator size="large" color="#9EF4FF" />
+      <View className="flex-1 items-center justify-center bg-[#F4FBFF]">
+        <ActivityIndicator size="large" color="#1EAFA1" />
       </View>
     );
   }
@@ -43,16 +43,17 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#9EF4FF',
-        tabBarInactiveTintColor: '#90A4BE',
+        tabBarActiveTintColor: '#0F8F83',
+        tabBarInactiveTintColor: '#6F8096',
         tabBarStyle: {
           position: 'absolute',
           marginHorizontal: 18,
           marginBottom: 14,
           borderRadius: 24,
-          borderTopWidth: 0,
+          borderTopWidth: 1,
+          borderColor: '#D8E7F5',
           height: 66,
-          backgroundColor: 'rgba(7, 18, 36, 0.72)',
+          backgroundColor: 'rgba(255, 255, 255, 0.96)',
           elevation: 0,
         },
         tabBarLabelStyle: {

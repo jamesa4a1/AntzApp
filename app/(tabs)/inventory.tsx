@@ -91,25 +91,25 @@ export default function InventoryScreen() {
   };
 
   return (
-    <LinearGradient colors={['#030B1A', '#0A1D36']} className="flex-1">
+    <LinearGradient colors={['#FFF9F2', '#EEF7FF', '#F1FCF7']} className="flex-1">
       <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 120 }}>
-        <Text className="mt-8 text-3xl text-white" style={{ fontFamily: 'SoraBold' }}>
+        <Text className="mt-8 text-3xl text-[#18334C]" style={{ fontFamily: 'SoraBold' }}>
           Resource Engine
         </Text>
-        <Text className="mt-1 text-sm text-cyan-100/80" style={{ fontFamily: 'ManropeMedium' }}>
+        <Text className="mt-1 text-sm text-[#55728C]" style={{ fontFamily: 'ManropeMedium' }}>
           Groceries + Multicab tracker in one place
         </Text>
 
         {lowStockItems.length ? (
-          <GlassCard className="mt-4 border-amber-200/40 bg-amber-300/15">
-            <Text className="text-xs text-amber-50" style={{ fontFamily: 'ManropeBold' }}>
+          <GlassCard className="mt-4 border-amber-200 bg-amber-50">
+            <Text className="text-xs text-amber-700" style={{ fontFamily: 'ManropeBold' }}>
               Low stock alert: {lowStockItems.map((item) => item.name).join(', ')}
             </Text>
           </GlassCard>
         ) : null}
 
         <GlassCard className="mt-6">
-          <Text className="text-base text-cyan-50" style={{ fontFamily: 'SoraSemiBold' }}>
+          <Text className="text-base text-[#1A3550]" style={{ fontFamily: 'SoraSemiBold' }}>
             Grocery Inventory
           </Text>
           <View className="mt-3 flex-row gap-2">
@@ -117,8 +117,8 @@ export default function InventoryScreen() {
               value={draftName}
               onChangeText={setDraftName}
               placeholder="Add item"
-              placeholderTextColor="rgba(224,242,254,0.45)"
-              className="flex-1 rounded-2xl border border-white/20 bg-white/5 px-3 py-2 text-white"
+              placeholderTextColor="#95A3B8"
+              className="flex-1 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-[#1D3148]"
               style={{ fontFamily: 'ManropeMedium' }}
             />
             <TextInput
@@ -126,12 +126,12 @@ export default function InventoryScreen() {
               onChangeText={setDraftQty}
               keyboardType="numeric"
               placeholder="Qty"
-              placeholderTextColor="rgba(224,242,254,0.45)"
-              className="w-16 rounded-2xl border border-white/20 bg-white/5 px-3 py-2 text-center text-white"
+              placeholderTextColor="#95A3B8"
+              className="w-16 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-center text-[#1D3148]"
               style={{ fontFamily: 'ManropeMedium' }}
             />
-            <Pressable onPress={addQuickItem} className="rounded-2xl bg-cyan-200/85 px-3 py-2">
-              <Text className="text-xs text-[#02253C]" style={{ fontFamily: 'ManropeBold' }}>
+            <Pressable onPress={addQuickItem} className="rounded-2xl bg-[#66D5C8] px-3 py-2">
+              <Text className="text-xs text-[#103B43]" style={{ fontFamily: 'ManropeBold' }}>
                 Save
               </Text>
             </Pressable>
@@ -142,17 +142,17 @@ export default function InventoryScreen() {
               const isCritical = row.quantity <= Math.max(1, row.low_stock_threshold / 2);
 
               return (
-                <View key={row.id} className="flex-row items-center justify-between rounded-2xl bg-white/10 px-3 py-2">
-                <Text className="text-sm text-white" style={{ fontFamily: 'ManropeBold' }}>
+                <View key={row.id} className="flex-row items-center justify-between rounded-2xl bg-[#F7FAFF] px-3 py-2">
+                <Text className="text-sm text-[#1F3853]" style={{ fontFamily: 'ManropeBold' }}>
                   {row.name}
                 </Text>
                 <Text
                   className={`rounded-xl px-2 py-1 text-xs ${
                     isCritical
-                      ? 'bg-rose-300/20 text-rose-100'
+                      ? 'bg-rose-100 text-rose-700'
                       : isLow
-                        ? 'bg-amber-300/20 text-amber-100'
-                        : 'bg-emerald-300/20 text-emerald-100'
+                        ? 'bg-amber-100 text-amber-700'
+                        : 'bg-emerald-100 text-emerald-700'
                   }`}
                   style={{ fontFamily: 'ManropeMedium' }}>
                   {row.quantity} {row.unit}
@@ -161,7 +161,7 @@ export default function InventoryScreen() {
               );
             })}
             {!items.length ? (
-              <Text className="text-xs text-slate-300" style={{ fontFamily: 'ManropeMedium' }}>
+              <Text className="text-xs text-slate-500" style={{ fontFamily: 'ManropeMedium' }}>
                 No inventory rows yet. Add your first item above.
               </Text>
             ) : null}
@@ -169,22 +169,22 @@ export default function InventoryScreen() {
         </GlassCard>
 
         <GlassCard className="mt-4">
-          <Text className="text-base text-cyan-50" style={{ fontFamily: 'SoraSemiBold' }}>
+          <Text className="text-base text-[#1A3550]" style={{ fontFamily: 'SoraSemiBold' }}>
             Multicab Maintenance
           </Text>
           <View className="mt-3 gap-2">
             {maintenance.map((entry) => (
-              <View key={entry.id} className="rounded-2xl bg-white/10 px-3 py-3">
-                <Text className="text-xs text-slate-200" style={{ fontFamily: 'ManropeMedium' }}>
+              <View key={entry.id} className="rounded-2xl bg-[#F7FAFF] px-3 py-3">
+                <Text className="text-xs text-slate-500" style={{ fontFamily: 'ManropeMedium' }}>
                   {entry.title}
                 </Text>
-                <Text className="mt-1 text-sm text-white" style={{ fontFamily: 'ManropeBold' }}>
+                <Text className="mt-1 text-sm text-[#1F3853]" style={{ fontFamily: 'ManropeBold' }}>
                   Due on {entry.due_date}
                 </Text>
               </View>
             ))}
             {!maintenance.length ? (
-              <Text className="text-xs text-slate-300" style={{ fontFamily: 'ManropeMedium' }}>
+              <Text className="text-xs text-slate-500" style={{ fontFamily: 'ManropeMedium' }}>
                 Add rows in vehicle_maintenance to track registration and oil-change dates.
               </Text>
             ) : null}

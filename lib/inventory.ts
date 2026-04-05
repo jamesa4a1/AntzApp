@@ -1,9 +1,13 @@
 import { RealtimeChannel } from '@supabase/supabase-js';
 
-import { supabase } from '@/lib/supabase';
+import { createNoopRealtimeChannel, hasValidSupabaseConfig, supabase } from '@/lib/supabase';
 import type { InventoryItem, VehicleMaintenanceItem } from '@/types/domain';
 
 export async function fetchInventoryItems(familyCode: string): Promise<InventoryItem[]> {
+  if (!hasValidSupabaseConfig) {
+    return [];
+  }
+
   const { data, error } = await supabase
     .from('inventory_items')
     .select('id, family_code, name, quantity, unit, low_stock_threshold, updated_at')
@@ -26,6 +30,10 @@ export async function upsertInventoryItem(input: {
   unit: string;
   lowStockThreshold: number;
 }) {
+  if (!hasValidSupabaseConfig) {
+    return;
+  }
+
   const payload = {
     id: input.id,
     family_code: input.familyCode,
@@ -40,6 +48,10 @@ export async function upsertInventoryItem(input: {
 }
 
 export function subscribeInventory(familyCode: string, onChange: () => void): RealtimeChannel {
+  if (!hasValidSupabaseConfig) {
+    return createNoopRealtimeChannel();
+  }
+
   return supabase
     .channel(`inventory:${familyCode}`)
     .on(
@@ -51,6 +63,10 @@ export function subscribeInventory(familyCode: string, onChange: () => void): Re
 }
 
 export async function fetchVehicleMaintenance(familyCode: string): Promise<VehicleMaintenanceItem[]> {
+  if (!hasValidSupabaseConfig) {
+    return [];
+  }
+
   const { data, error } = await supabase
     .from('vehicle_maintenance')
     .select('id, family_code, title, due_date, notes')

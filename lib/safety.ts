@@ -1,9 +1,13 @@
 import { RealtimeChannel } from '@supabase/supabase-js';
 
-import { supabase } from '@/lib/supabase';
+import { createNoopRealtimeChannel, hasValidSupabaseConfig, supabase } from '@/lib/supabase';
 import type { SafetyEvent } from '@/types/domain';
 
 export async function listSafetyEvents(familyCode: string): Promise<SafetyEvent[]> {
+  if (!hasValidSupabaseConfig) {
+    return [];
+  }
+
   const { data, error } = await supabase
     .from('safety_events')
     .select('id, family_code, event_type, message, latitude, longitude, created_at')
@@ -22,6 +26,10 @@ export async function createSafetyEvent(input: {
   latitude?: number | null;
   longitude?: number | null;
 }) {
+  if (!hasValidSupabaseConfig) {
+    return;
+  }
+
   const { error } = await supabase.from('safety_events').insert({
     family_code: input.familyCode,
     event_type: input.eventType,
@@ -34,6 +42,10 @@ export async function createSafetyEvent(input: {
 }
 
 export function subscribeSafetyEvents(familyCode: string, onChange: () => void): RealtimeChannel {
+  if (!hasValidSupabaseConfig) {
+    return createNoopRealtimeChannel();
+  }
+
   return supabase
     .channel(`safety:${familyCode}`)
     .on(

@@ -1,7 +1,11 @@
-import { supabase } from '@/lib/supabase';
+import { hasValidSupabaseConfig, supabase } from '@/lib/supabase';
 import type { VaultDocument } from '@/types/domain';
 
 export async function listVaultDocuments(familyCode: string): Promise<VaultDocument[]> {
+  if (!hasValidSupabaseConfig) {
+    return [];
+  }
+
   const { data, error } = await supabase
     .from('vault_documents')
     .select('id, family_code, file_name, file_path, mime_type, category, created_at')
@@ -20,6 +24,10 @@ export async function uploadVaultDocument(input: {
   mimeType?: string;
   category: string;
 }) {
+  if (!hasValidSupabaseConfig) {
+    return;
+  }
+
   const safeName = input.fileName.replace(/[^a-zA-Z0-9_.-]/g, '_');
   const path = `${input.familyCode}/${input.userId}/${Date.now()}_${safeName}`;
 

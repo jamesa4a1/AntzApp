@@ -1,8 +1,12 @@
-import { supabase } from '@/lib/supabase';
+import { createNoopRealtimeChannel, hasValidSupabaseConfig, supabase } from '@/lib/supabase';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import type { PushDispatchLog } from '@/types/domain';
 
 export async function listPushDispatchLogs(familyCode: string): Promise<PushDispatchLog[]> {
+  if (!hasValidSupabaseConfig) {
+    return [];
+  }
+
   const { data, error } = await supabase
     .from('push_dispatch_logs')
     .select(
@@ -24,6 +28,10 @@ export async function listPushDispatchLogs(familyCode: string): Promise<PushDisp
 }
 
 export function subscribePushDispatchLogs(familyCode: string, onChange: () => void): RealtimeChannel {
+  if (!hasValidSupabaseConfig) {
+    return createNoopRealtimeChannel();
+  }
+
   return supabase
     .channel(`push-logs:${familyCode}`)
     .on(

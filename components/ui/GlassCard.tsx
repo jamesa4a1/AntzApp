@@ -9,7 +9,7 @@ type GlassCardProps = {
 export function GlassCard({ children, className = '' }: GlassCardProps) {
   return (
     <View
-      className={`rounded-3xl border border-white/20 bg-white/10 px-4 py-4 shadow-sm shadow-cyan-300/20 ${className}`}>
+      className={`rounded-3xl border border-slate-200 bg-white/90 px-4 py-4 shadow-sm shadow-sky-200/60 ${className}`}>
       {children}
     </View>
   );

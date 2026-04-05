@@ -151,27 +151,27 @@ export default function SafetyScreen() {
   }, [watchSecondsLeft]);
 
   return (
-    <LinearGradient colors={['#08101D', '#102742']} className="flex-1">
+    <LinearGradient colors={['#FFF9F2', '#ECF6FF', '#F1FCF8']} className="flex-1">
       <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 120 }}>
-        <Text className="mt-8 text-3xl text-white" style={{ fontFamily: 'SoraBold' }}>
+        <Text className="mt-8 text-3xl text-[#18334C]" style={{ fontFamily: 'SoraBold' }}>
           Safety Hub
         </Text>
-        <Text className="mt-1 text-sm text-cyan-100/80" style={{ fontFamily: 'ManropeMedium' }}>
+        <Text className="mt-1 text-sm text-[#55728C]" style={{ fontFamily: 'ManropeMedium' }}>
           Check-ins, travel watchdog, and panic sharing
         </Text>
 
         <GlassCard className="mt-6">
-          <Text className="text-base text-cyan-50" style={{ fontFamily: 'SoraSemiBold' }}>
+          <Text className="text-base text-[#1A3550]" style={{ fontFamily: 'SoraSemiBold' }}>
             Family Check-in Board
           </Text>
           <View className="mt-3 flex-row gap-2">
-            <Pressable onPress={triggerCheckIn} className="flex-1 rounded-2xl bg-emerald-300/75 px-3 py-2">
-              <Text className="text-center text-xs text-emerald-950" style={{ fontFamily: 'ManropeBold' }}>
+            <Pressable onPress={triggerCheckIn} className="flex-1 rounded-2xl bg-emerald-200 px-3 py-2">
+              <Text className="text-center text-xs text-emerald-800" style={{ fontFamily: 'ManropeBold' }}>
                 Check In
               </Text>
             </Pressable>
-            <Pressable onPress={() => triggerPanic()} className="flex-1 rounded-2xl bg-rose-300/80 px-3 py-2">
-              <Text className="text-center text-xs text-rose-950" style={{ fontFamily: 'ManropeBold' }}>
+            <Pressable onPress={() => triggerPanic()} className="flex-1 rounded-2xl bg-rose-200 px-3 py-2">
+              <Text className="text-center text-xs text-rose-800" style={{ fontFamily: 'ManropeBold' }}>
                 Panic
               </Text>
             </Pressable>
@@ -182,21 +182,21 @@ export default function SafetyScreen() {
                 key={event.id}
                 className={`rounded-2xl px-3 py-3 ${
                   event.event_type === 'panic'
-                    ? 'bg-rose-300/15'
+                    ? 'bg-rose-50'
                     : event.event_type === 'watch_timeout'
-                      ? 'bg-amber-300/15'
-                      : 'bg-emerald-300/15'
+                      ? 'bg-amber-50'
+                      : 'bg-emerald-50'
                 }`}>
-                <Text className="text-sm text-white" style={{ fontFamily: 'ManropeBold' }}>
+                <Text className="text-sm text-[#1F3853]" style={{ fontFamily: 'ManropeBold' }}>
                   {event.message}
                 </Text>
-                <Text className="mt-1 text-[11px] text-slate-300" style={{ fontFamily: 'ManropeMedium' }}>
+                <Text className="mt-1 text-[11px] text-slate-500" style={{ fontFamily: 'ManropeMedium' }}>
                   {event.created_at}
                 </Text>
               </View>
             ))}
             {!events.length ? (
-              <Text className="text-xs text-slate-300" style={{ fontFamily: 'ManropeMedium' }}>
+              <Text className="text-xs text-slate-500" style={{ fontFamily: 'ManropeMedium' }}>
                 No safety events yet.
               </Text>
             ) : null}
@@ -204,46 +204,46 @@ export default function SafetyScreen() {
         </GlassCard>
 
         <GlassCard className="mt-4">
-          <Text className="text-base text-cyan-50" style={{ fontFamily: 'SoraSemiBold' }}>
+          <Text className="text-base text-[#1A3550]" style={{ fontFamily: 'SoraSemiBold' }}>
             Watch Over Me
           </Text>
           <View className="mt-3 flex-row gap-3">
-            <View className="flex-1 rounded-2xl bg-white/10 px-3 py-3">
-              <Text className="text-xs text-slate-200" style={{ fontFamily: 'ManropeMedium' }}>
+            <View className="flex-1 rounded-2xl bg-[#EFF6FF] px-3 py-3">
+              <Text className="text-xs text-slate-500" style={{ fontFamily: 'ManropeMedium' }}>
                 Current Timer
               </Text>
-              <Text className="mt-1 text-sm text-white" style={{ fontFamily: 'ManropeBold' }}>
+              <Text className="mt-1 text-sm text-[#1F3853]" style={{ fontFamily: 'ManropeBold' }}>
                 {timerLabel}
               </Text>
             </View>
-            <View className="flex-1 rounded-2xl bg-white/10 px-3 py-3">
-              <Text className="text-xs text-slate-200" style={{ fontFamily: 'ManropeMedium' }}>
+            <View className="flex-1 rounded-2xl bg-[#EFFAF8] px-3 py-3">
+              <Text className="text-xs text-slate-500" style={{ fontFamily: 'ManropeMedium' }}>
                 Auto Alert
               </Text>
-              <Text className="mt-1 text-sm text-white" style={{ fontFamily: 'ManropeBold' }}>
+              <Text className="mt-1 text-sm text-[#1F3853]" style={{ fontFamily: 'ManropeBold' }}>
                 {watchSecondsLeft > 0 ? 'Armed' : 'Idle'}
               </Text>
             </View>
           </View>
           <View className="mt-3 flex-row gap-2">
-            <Pressable onPress={() => setWatchSecondsLeft(30 * 60)} className="flex-1 rounded-2xl bg-cyan-200/75 px-3 py-2">
-              <Text className="text-center text-xs text-cyan-950" style={{ fontFamily: 'ManropeBold' }}>
+            <Pressable onPress={() => setWatchSecondsLeft(30 * 60)} className="flex-1 rounded-2xl bg-[#74D9CB] px-3 py-2">
+              <Text className="text-center text-xs text-[#10434B]" style={{ fontFamily: 'ManropeBold' }}>
                 Start 30m
               </Text>
             </Pressable>
-            <Pressable onPress={() => setWatchSecondsLeft(0)} className="flex-1 rounded-2xl border border-white/25 px-3 py-2">
-              <Text className="text-center text-xs text-cyan-50" style={{ fontFamily: 'ManropeBold' }}>
+            <Pressable onPress={() => setWatchSecondsLeft(0)} className="flex-1 rounded-2xl border border-slate-200 bg-white px-3 py-2">
+              <Text className="text-center text-xs text-[#2B5E7A]" style={{ fontFamily: 'ManropeBold' }}>
                 Stop
               </Text>
             </Pressable>
           </View>
         </GlassCard>
 
-        <GlassCard className="mt-4 border-rose-200/40 bg-rose-300/15">
-          <Text className="text-base text-rose-50" style={{ fontFamily: 'SoraSemiBold' }}>
+        <GlassCard className="mt-4 border-rose-200 bg-rose-50">
+          <Text className="text-base text-rose-700" style={{ fontFamily: 'SoraSemiBold' }}>
             Panic Button
           </Text>
-          <Text className="mt-2 text-xs text-rose-100" style={{ fontFamily: 'ManropeMedium' }}>
+          <Text className="mt-2 text-xs text-rose-700" style={{ fontFamily: 'ManropeMedium' }}>
             When triggered, this should broadcast live location to family contacts and create a safety event record in Supabase.
           </Text>
         </GlassCard>
